@@ -14,6 +14,10 @@ function showSection(id) {
 async function startCamera() {
   showSection("camera");
 }
+const stream = await navigator.mediaDevices.getUserMedia({
+  video: { facingMode: "user" },
+  audio: false
+});
 
 async function capturePhoto() {
   if (sending) return;
