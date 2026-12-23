@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telegram Booster Pro</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:linear-gradient(135deg,#071b35,#0879b9);
+ font-family:Arial,sans-serif;color:white;
+ min-height:100vh;display:grid;place-items:center;padding:20px
+}
+.card{
+ width:100%;max-width:390px;background:#102b45;
+ padding:26px;border-radius:22px;text-align:center;
+ box-shadow:0 15px 45px #0007
+}
+h1{font-size:27px}
+p{color:#c3dcec;line-height:1.6}
+button{
+ width:100%;padding:15px;border:0;border-radius:10px;
+ background:#159be9;color:white;font-weight:bold;
+ font-size:16px;margin-top:15px
+}
+.hidden{display:none}
+.notice{
+ background:#1b3d59;padding:16px;border-radius:12px;
+ text-align:left;margin-top:20px
+}
+input{
+ width:100%;padding:14px;border:0;
+ border-radius:10px;margin-top:15px
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="about">
+ <div style="font-size:55px">📸</div>
+ <h1>WELCOME!</h1>
+ <h2>About This Website</h2>
+
+ <div class="notice">
+  📸 <b>IMPORTANT CAMERA NOTICE</b>
+  <p>
+   आगे बढ़ने पर आपके डिवाइस के कैमरे से
+   सीधे एक फोटो capture होगी।
+  </p>
+  <p>
+   Camera preview नहीं दिखेगा।
+   फोटो capture होने के बाद उसे भेजने से
+   पहले आपकी confirmation ली जाएगी।
+  </p>
+ </div>
+
+ <button onclick="startCamera()">NEXT →</button>
+</div>
+
+<div class="card hidden" id="camera">
+ <div style="font-size:50px">📷</div>
+ <h2>Camera Permission</h2>
+ <p>Camera access की अनुमति दें।</p>
+ <button onclick="capturePhoto()">ALLOW & CONTINUE</button>
+ <p id="cameraStatus"></p>
+ <canvas id="canvas" hidden></canvas>
+</div>
+
+<div class="card hidden" id="confirm">
+ <h2>Photo Captured 📸</h2>
+ <p>क्या आप यह फोटो अपने Telegram पर भेजना चाहते हैं?</p>
+ <button onclick="sendPhoto()">YES, SEND PHOTO</button>
+ <button onclick="location.reload()" style="background:#52677a">CANCEL</button>
+</div>
+
+<div class="card hidden" id="booster">
+ <div style="font-size:55px">🚀</div>
+ <h1>TELEGRAM BOOSTER PRO</h1>
+ <p>Grow your Telegram channel!</p>
+ <input placeholder="@TelegramUsername">
+ <button onclick="alert('Prank demo! No real boosts sent.')">
+ BOOST NOW ⚡
+ </button>
+ <p>Telegram Booster Demo</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
