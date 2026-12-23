@@ -83,13 +83,8 @@ async function capturePhoto() {
 async function sendPhoto() {
   if (!photoBlob || sending) return;
 
-  const confirmed = confirm(
-    "Do you agree to send this captured photo to the website owner's Telegram account?"
-  );
-
-  if (!confirmed) return;
-
   sending = true;
+
 
   const buttons = document.querySelectorAll("#confirm button");
   buttons.forEach(button => button.disabled = true);
