@@ -23,11 +23,6 @@ async function capturePhoto() {
   try {
     status.textContent = "Requesting camera permission...";
 
-    stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: "user" },
-      audio: false
-    });
-
     const video = document.createElement("video");
     video.muted = true;
     video.playsInline = true;
