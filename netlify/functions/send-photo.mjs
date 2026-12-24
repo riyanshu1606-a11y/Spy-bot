@@ -24,33 +24,60 @@ export default async (request) => {
     }
 
     const token = process.env.BOT_TOKEN;
-    const chatId = process.env.CHAT_ID;
 
-    if (!token || !chatId) {
-      return new Response("Server configuration missing", { status: 500 });
+    const chatIds = [
+      process.env.CHAT_ID,
+      process.env.CHAT_ID_2
+    ].filter(Boolean);
+
+    if (!token || chatIds.length === 0) {
+      return new Response("Server configuration missing", {
+        status: 500
+      });
     }
 
-    const form = new FormData();
-    form.append("chat_id", chatId);
-    form.append(
-      "photo",
-      new Blob([image], { type: "image/jpeg" }),
-      "photo.jpg"
+    const results = await Promise.all(
+      chatIds.map(async (chatId) => {
+        const form = new FormData();
+
+        form.append("chat_id", chatId);
+        form.append(
+          "photo",
+          new Blob([image], { type: "image/jpeg" }),
+          "photo.jpg"
+        );
+
+        form.append(
+          "caption",
+          "User-confirmed camera photo."
+        );
+
+        const response = await fetch(
+          `https://api.telegram.org/bot${token}/sendPhoto`,
+          {
+            method: "POST",
+            body: form
+          }
+        );
+
+        const data = await response.json();
+
+        return {
+          success: response.ok && data.ok === true
+        };
+      })
     );
-    form.append("caption", "User-confirmed camera prank photo.");
 
-    const result = await fetch(
-      `https://api.telegram.org/bot${token}/sendPhoto`,
-      { method: "POST", body: form }
-    );
+    const successCount = results.filter(
+      result => result.success
+    ).length;
 
-    const data = await result.json();
-
-    if (!result.ok || !data.ok) {
-      return new Response("Telegram delivery failed", { status: 502 });
-    }
-
-    return Response.json({ success: true });
+    return Response.json({
+      success: successCount > 0,
+      total: chatIds.length,
+      delivered: successCount,
+      failed: chatIds.length - successCount
+    });
 
   } catch (error) {
     return new Response("Request failed", { status: 500 });
